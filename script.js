@@ -309,7 +309,7 @@ async function loadTeamInfo() {
             }
         }
 
-        // 2. ЗАГРУЗКА СОСТАВА
+                // 2. ЗАГРУЗКА СОСТАВА
         const teamBody = document.getElementById('team-body');
         if (teamBody) {
             const teamSnapshot = await getDocs(collection(window.db, 'team'));
@@ -321,10 +321,13 @@ async function loadTeamInfo() {
                     const data = doc.data();
                     teamBody.innerHTML += `
                         <tr>
-                            <td><strong>${data.nickname || '—'}</strong></td>
+                            <!-- Здесь меняем на nickname, так как в базе именно так -->
+                            <td><strong>${data.nickname || data.nick || '—'}</strong></td>
                             <td>${data.name || '—'}</td>
                             <td>${data.role || '—'}</td>
-                            <td>${data.game || '—'}</td>
+                            <!-- Здесь меняем на game, так как в базе именно так -->
+                            <td>${data.game || data.discipline || '—'}</td>
+                            <!-- А рейтинг выводим как есть -->
                             <td>${data.rating !== undefined ? data.rating : '—'}</td>
                         </tr>
                     `;
