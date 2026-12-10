@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="main-nav">
+        <ul class="nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <li><a href="admin.html">Административная панель</a></li>
+        </ul>
+        
+        <button id="login-btn" class="login-btn">Войти</button>
+        
+        <div id="user-menu" class="user-menu" style="display: none;">
+            <span id="user-display-name" class="user-name">Пользователь</span>
+            <button id="logout-btn" class="logout-btn-small">Выйти</button>
+        </div>
+    </nav>
+
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-modal-window">
+            <button class="modal-close" id="modal-close">×</button>
+            <h2 class="auth-title">Добро пожаловать!</h2>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Вход</button>
+                <button class="auth-tab" data-tab="register">Регистрация</button>
+            </div>
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль:</label>
+                    <input type="password" id="login-password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="auth-btn">Войти</button>
+            </form>
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="register-name">Имя:</label>
+                    <input type="text" id="register-name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email:</label>
+                    <input type="email" id="register-email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Пароль (мин. 6 символов):</label>
+                    <input type="password" id="register-password" placeholder="••••••" minlength="6" required>
+                </div>
+                <button type="submit" class="auth-btn">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <h1 style="text-align: center; margin: 30px 0;">⚙️ Административная панель</h1>
+
+    <!-- БЛОК ПРОВЕРКИ ДОСТУПА -->
+    <div id="access-denied" style="display: none; text-align: center; padding: 50px;">
+        <h2 style="color: #e74c3c; margin-bottom: 20px;">Доступ запрещён</h2>
+        <p>У вас нет прав для просмотра этой страницы.</p>
+        <a href="index.html" style="color: #3498db; font-weight: bold; text-decoration: none;">Вернуться на главную</a>
+    </div>
+
+    <div id="admin-content" style="display: none;">
+        
+
+                <!-- УПРАВЛЕНИЕ РАСПИСАНИЕМ -->
+        <section class="add-game-section" style="margin-bottom: 30px;">
+            <h2>📅 Добавить матч</h2>
+            <form id="add-match-form">
+                <div class="form-group">
+                    <label for="match-date">Дата:</label>
+                    <input type="text" id="match-date" placeholder="Например: 10.12.2026" required>
+                </div>
+                <div class="form-group">
+                    <label for="match-tournament">Турнир:</label>
+                    <input type="text" id="match-tournament" placeholder="Например: CS2 Major" required>
+                </div>
+                <div class="form-group">
+                    <label for="match-opponent">Соперник:</label>
+                    <input type="text" id="match-opponent" placeholder="Например: Team Spirit" required>
+                </div>
+                <div class="form-group">
+                    <label for="match-time">Время:</label>
+                    <input type="text" id="match-time" placeholder="Например: 18:00" required>
+                </div>
+                <div class="form-group">
+                    <label for="match-result">Результат (если есть):</label>
+                    <input type="text" id="match-result" placeholder="Например: 8">
+                </div>
+                <button type="submit" class="submit-btn">Сохранить матч</button>
+            </form>
+        </section>
+
+        <section class="admin-table-section" style="margin-bottom: 30px;">
+            <h2>📅 Управление расписанием</h2>
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Турнир</th>
+                            <th>Соперник</th>
+                            <th>Время</th>
+                            <th>Результат</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-schedule-body">
+                        <tr><td colspan="6" style="text-align: center;">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- УПРАВЛЕНИЕ СОСТАВОМ -->
+        <section class="add-game-section" style="margin-bottom: 30px;">
+            <h2>👥 Добавить игрока</h2>
+            <form id="add-player-form">
+                <div class="form-group">
+                    <label for="player-nick">Ник:</label>
+                    <input type="text" id="player-nick" placeholder="Например: Chaсkie" required>
+                </div>
+                <div class="form-group">
+                    <label for="player-name">Имя:</label>
+                    <input type="text" id="player-name" placeholder="Например: Алексей Рогожин" required>
+                </div>
+                <div class="form-group">
+                    <label for="player-role">Роль:</label>
+                    <input type="text" id="player-role" placeholder="Например: Снайпер" required>
+                </div>
+                <div class="form-group">
+                    <label for="player-discipline">Дисциплина:</label>
+                    <input type="text" id="player-discipline" placeholder="Например: CS2" required>
+                </div>
+                <div class="form-group">
+                    <label for="player-rating">Рейтинг:</label>
+                    <input type="number" id="player-rating" step="0.1" placeholder="Например: 7.1" required>
+                </div>
+                <button type="submit" class="submit-btn">Сохранить игрока</button>
+            </form>
+        </section>
+
+        <section class="admin-table-section">
+            <h2>👥 Управление составом</h2>
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Ник</th>
+                            <th>Имя</th>
+                            <th>Роль</th>
+                            <th>Дисциплина</th>
+                            <th>Рейтинг</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-team-body">
+                        <tr><td colspan="6" style="text-align: center;">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        
+
+        <section class="admin-user">
+            <p>Вы вошли как: <strong id="admin-email">—</strong></p>
+            <button id="admin-logout" class="admin-btn logout">🚪 Выйти</button>
+        </section>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+        import { getFirestore } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+        import { getAuth } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCAdqsiRLZ-3MmfLyQop9y7Hbfsv2y0Pl4",
+        authDomain: "cursovaia-31a03.firebaseapp.com",
+        projectId: "cursovaia-31a03",
+        storageBucket: "cursovaia-31a03.firebasestorage.app",
+        messagingSenderId: "532308258747",
+        appId: "1:532308258747:web:74d59c5c2e6389dbef1e9e",
+        measurementId: "G-F1MPD68X8H"
+    };
+
+        const app = initializeApp(firebaseConfig);
+        window.db = getFirestore(app);
+        window.auth = getAuth(app);
+        window.firebaseReady = true;
+    </script>
+    
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>
